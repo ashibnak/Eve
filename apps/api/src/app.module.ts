@@ -16,7 +16,9 @@ import { FilesModule } from './platform/files/files.module';
 import { HealthModule } from './platform/health/health.module';
 import { JobsModule } from './platform/jobs/jobs.module';
 import { JurisdictionModule } from './platform/jurisdiction/jurisdiction.module';
+import { LlmModule } from './platform/llm/llm.module';
 import { LoggingModule } from './platform/logging/logging.module';
+import { RouterModule } from './platform/router/router.module';
 import { RulesModule } from './platform/rules/rules.module';
 import { ScopeModule } from './platform/scope/scope.module';
 import { UsageModule } from './platform/usage/usage.module';
@@ -45,6 +47,8 @@ import { PeopleModule } from './packs/hr/people/people.module';
     ConnectorsModule,
     DocumentsModule,
     UsageModule,
+    LlmModule,
+    RouterModule,
     HealthModule,
     // HR Ops pack (ADR-001): domain modules on top of the platform.
     PeopleModule,

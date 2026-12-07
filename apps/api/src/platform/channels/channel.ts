@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { isMessageKey, renderMessage } from '../i18n/messages';
 
 /**
  * A message for a person, by template key and parameters. Channels render it in the
@@ -8,6 +9,23 @@ export interface OutboundMessage {
   template: string;
   params: Record<string, string>;
   secretParams?: readonly string[];
+  /**
+   * Buttons offered with the message (S13), e.g. the menu. A channel shows them as it can (Bale:
+   * a reply keyboard); a tapped button comes back as ordinary text, its rendered label.
+   */
+  choices?: readonly MessageChoice[];
+}
+
+/** One button: an id the sender understands and a label as a message key. */
+export interface MessageChoice {
+  id: string;
+  label: { template: string; params: Record<string, string> };
+}
+
+/** Renders a message key in the recipient's language (Persian until users carry a locale). */
+export function messageText(message: { template: string; params: Record<string, string> }): string {
+  if (!isMessageKey(message.template)) throw new Error(`Unknown message ${message.template}`);
+  return renderMessage(message.template, message.params, 'fa');
 }
 
 /** A file for a person, e.g. an issued PDF (S11). */
@@ -15,7 +33,7 @@ export interface OutboundDocument {
   content: Buffer;
   fileName: string;
   /** Message key for a short caption, rendered like a message. */
-  caption?: Omit<OutboundMessage, 'secretParams'>;
+  caption?: Omit<OutboundMessage, 'secretParams' | 'choices'>;
 }
 
 /**

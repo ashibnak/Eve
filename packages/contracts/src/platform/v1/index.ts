@@ -7,3 +7,4 @@ export * from './event-envelope.js';
 export * from './jurisdiction.js';
 export * from './money.js';
 export * from './rules.js';
+export * from './llm.js';

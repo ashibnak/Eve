@@ -21,7 +21,7 @@ export interface MonthlyUsage {
   activeUsers: number;
   /** Authenticated API requests per module. */
   requests: Record<string, number>;
-  /** Model tokens per module (none in R1). */
+  /** Model tokens per module (S13: written by the model gateway). */
   tokens: Record<string, { in: number; out: number }>;
 }
 
@@ -49,6 +49,26 @@ export class UsageService {
     await this.prisma.$executeRaw`
       INSERT INTO usage_active_user (day, user_id) VALUES (${day}::date, ${userId}::uuid)
       ON CONFLICT DO NOTHING`;
+  }
+
+  /**
+   * Records one model call in the ledger (ADR-014): tokens per module, skill (the prompt id) and
+   * model. Called by the model gateway only; modules never write usage themselves.
+   */
+  async recordModelCall(entry: {
+    module: string;
+    skill: string;
+    model: string;
+    tokensIn: number | null;
+    tokensOut: number | null;
+    durationMs: number;
+    userId: string | null;
+  }): Promise<void> {
+    const now = this.clock.now();
+    const day = asDate(businessDateIn(now, await this.config.get(TimeZoneSetting)));
+    await this.prisma.usageLedger.create({
+      data: { occurredAt: now, day, kind: 'llm_call', ...entry },
+    });
   }
 
   /** Usage for one month of the customer's home-jurisdiction calendar (e.g. Azar 1405). */

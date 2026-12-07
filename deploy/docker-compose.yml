@@ -33,6 +33,15 @@ services:
       DATABASE_URL: postgresql://eve_app:${EVE_APP_PASSWORD}@postgres:5432/eve
       MIGRATION_DATABASE_URL: postgresql://eve_owner:${EVE_OWNER_PASSWORD}@postgres:5432/eve
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Bale bot (S12): empty token = no bot.
+      EVE_BALE_BOT_TOKEN: ${EVE_BALE_BOT_TOKEN:-}
+      EVE_BALE_API_URL: ${EVE_BALE_API_URL:-}
+      # Model gateway (S13): empty URL = no model, everything by menu.
+      EVE_LLM_URL: ${EVE_LLM_URL:-}
+      EVE_LLM_MODEL: ${EVE_LLM_MODEL:-}
+      EVE_LLM_API_KEY: ${EVE_LLM_API_KEY:-}
+      EVE_LLM_LOCAL: ${EVE_LLM_LOCAL:-false}
+      EVE_LLM_TIMEOUT_MS: ${EVE_LLM_TIMEOUT_MS:-15000}
     volumes:
       # Uploaded import files: committed ones are kept as audit evidence (S3).
       - eve_files:/var/lib/eve/files

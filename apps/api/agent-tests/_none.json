@@ -1,0 +1,16 @@
+{
+  "intent": null,
+  "note": "Messages that match no intent: the router must show the menu.",
+  "phrasings": [
+    "سلام",
+    "صبح بخیر",
+    "ممنون",
+    "خداحافظ",
+    "؟",
+    "چطوری",
+    "hello",
+    "باشه",
+    "اوکی",
+    "مرسی از کمکت"
+  ]
+}

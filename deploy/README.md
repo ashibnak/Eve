@@ -39,6 +39,18 @@ The server only calls out to the Bale API (long polling); no inbound port is ope
 
 An employee links their account by opening the bot and tapping "Share my number". The number must be the sender's own (Bale vouches for it) and must match the contact number of a person employed today in the people file (`contactAddress`, any common Iranian format). After linking, their messages and web login codes go to that Bale chat. Bale chat ids are stored; phone numbers and message texts are not.
 
+## Language model (optional)
+
+Everything in Bale works from the menu buttons without a model. A model only adds understanding of typed requests ("I need an employment certificate"). To enable it, set on the `api` service:
+
+- `EVE_LLM_URL`: base URL of an OpenAI-compatible API, e.g. `http://gpu-host:8000/v1` for vLLM. Empty = no model.
+- `EVE_LLM_MODEL`: the model name the server expects.
+- `EVE_LLM_API_KEY`: optional bearer key. A secret.
+- `EVE_LLM_LOCAL`: `true` only when the model runs on the customer's or our own server (ADR-013). Typed text from employees is sent to the model **only** when this is `true`; otherwise typed text gets the menu.
+- `EVE_LLM_TIMEOUT_MS`: optional, default 15000.
+
+Fields labelled sensitive (names, national id, contact, pay) are never sent to any model. Each call is counted in the usage ledger and traced in `llm_call` (prompt id and hash, model, outcome; no text). Requests below the confidence threshold (setting `platform.router.intent_threshold`, default 0.7) get the menu. Before switching a model on, measure it on the agent test set: `EVE_LLM_URL=... EVE_LLM_MODEL=... pnpm agent:eval`.
+
 ## Issued documents
 
 Issued PDFs (letters, certificates) are stored on the same `eve_files` volume and never deleted. They are rendered by a headless Chromium baked into the `api` image at build time, so no internet access is needed at run time. Before a company can be issued documents, a system administrator sets its letterhead: upload a PNG or JPEG logo (optional) with `POST /api/v1/platform/documents/letterhead-logo`, then set `platform.documents.letterhead` (`nameFa` required; `nameEn`, `addressFa`, `phone`, `footerFa`, `logoFileRef` optional) customer-wide or per company.

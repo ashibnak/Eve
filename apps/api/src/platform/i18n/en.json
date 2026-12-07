@@ -25,5 +25,13 @@
   "channels.link.too_many": "Too many attempts. Please try again tomorrow or contact HR.",
   "channels.link.linked": "Your account is linked. HR Ops messages and login codes will now come to this chat.",
   "channels.link.already": "Your account is already linked.",
-  "channels.services_coming": "Your account is linked. Letters, certificates and leave will soon be available here."
+  "channels.services_coming": "Your account is linked. Letters, certificates and leave will soon be available here.",
+  "router.menu": "What can I do for you? Choose one of the options.",
+  "router.menu_button": "Main menu",
+  "router.use_menu": "Please choose one of the menu options.",
+  "router.not_understood": "Sorry, I did not understand. Please choose one of the menu options.",
+  "router.error": "Something went wrong and the request was not completed. Please start again from the menu.",
+  "router.sample.menu": "Sample (tests only)",
+  "router.sample.ask": "Sample: send one word.",
+  "router.sample.done": "Sample done: {word}"
 }

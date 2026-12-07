@@ -137,6 +137,8 @@ model AuthUser {
   importMappings  ConnectorsMapping[]
   peopleUserLinks PeopleUserLink[]
   channelLinks    ChannelsLink[]
+  conversations   RouterConversation[]
+  llmCalls        LlmCall[]
 
   @@map("auth_user")
 }
@@ -755,4 +757,36 @@ model ChannelsLinkAttempt {
 
   @@index([channel, address, at(sort: Desc)], map: "channels_link_attempt_idx")
   @@map("channels_link_attempt")
+}
+
+model RouterConversation {
+  userId    String   @map("user_id") @db.Uuid
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  channel   String
+  intent    String?
+  state     Json?
+  offered   Json     @default("[]")
+  updatedAt DateTime @map("updated_at") @db.Timestamptz(6)
+
+  @@id([userId, channel])
+  @@map("router_conversation")
+}
+
+model LlmCall {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  occurredAt    DateTime  @map("occurred_at") @db.Timestamptz(6)
+  promptId      String    @map("prompt_id")
+  promptVersion Int       @map("prompt_version")
+  promptHash    String    @map("prompt_hash")
+  model         String?
+  outcome       String
+  tokensIn      Int?      @map("tokens_in")
+  tokensOut     Int?      @map("tokens_out")
+  durationMs    Int?      @map("duration_ms")
+  userId        String?   @map("user_id") @db.Uuid
+  user          AuthUser? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  correlationId String?   @map("correlation_id") @db.Uuid
+
+  @@index([occurredAt(sort: Desc)], map: "llm_call_occurred_idx")
+  @@map("llm_call")
 }
